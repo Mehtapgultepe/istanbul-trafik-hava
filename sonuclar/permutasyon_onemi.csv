@@ -1,0 +1,15 @@
+,Random Forest,Gradient Boosting
+resmi_tatil,0.0,0.0
+yagisli,-0.0002,0.0
+hafta_sonu,0.0748,0.0018
+nem,-0.0073,0.0026
+ruzgar,0.068,0.0619
+okul_tatili,0.0601,0.0668
+yagis,0.075,0.0797
+sicaklik,0.0543,0.0847
+gun,0.6133,0.7635
+LATITUDE,0.82,1.0326
+LONGITUDE,0.9835,1.1691
+saat_sin,1.6821,1.4829
+saat_cos,2.3609,2.2946
+bolge_ort,26.6371,26.4112
