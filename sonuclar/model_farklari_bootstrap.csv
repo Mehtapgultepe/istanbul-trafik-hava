@@ -1,0 +1,5 @@
+Karşılaştırma,MAE farkı,"%2,5","%97,5",Anlamlı mı?
+Gradient Boosting (B) − Random Forest (B),-0.0036,-0.0297,0.0228,Hayır
+Gradient Boosting (B) − Referans,-0.1754,-0.2859,-0.07,Evet
+Random Forest (A) − Lineer Regresyon (A),-2.3054,-2.6506,-1.9247,Evet
+Gradient Boosting (A) − Random Forest (A),0.0601,-0.003,0.1153,Hayır

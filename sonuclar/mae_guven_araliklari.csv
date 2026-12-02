@@ -1,0 +1,8 @@
+,MAE,"%2,5","%97,5"
+Referans,3.3476,2.8947,4.0724
+Lineer Regresyon (A),5.5028,5.2158,5.8867
+Random Forest (A),3.1974,2.7839,3.858
+Gradient Boosting (A),3.2575,2.8885,3.8643
+Lineer Regresyon (B),3.3223,2.8693,4.0559
+Random Forest (B),3.1758,2.7626,3.8554
+Gradient Boosting (B),3.1722,2.7788,3.831

@@ -1,8 +1,8 @@
 Senaryo,Model,MAE,RMSE,R2,Eğitim süresi (sn),Referansa göre MAE değişimi (%)
 -,Referans (tarihsel ort.),3.3476,5.3347,0.9607,0.0,0.0
-A,Lineer Regresyon,5.5028,7.8259,0.9155,0.3439,64.3813
-B,Lineer Regresyon,3.3223,5.3005,0.9612,0.3558,-0.7557
-A,Random Forest,3.1974,5.0963,0.9642,51.5975,-4.4857
-B,Random Forest,3.1758,5.0894,0.9643,69.6567,-5.1298
-A,Gradient Boosting,3.2575,5.061,0.9647,12.9617,-2.6915
-B,Gradient Boosting,3.1722,5.0583,0.9647,12.375,-5.2386
+A,Lineer Regresyon,5.5028,7.8259,0.9155,0.3479,64.3813
+B,Lineer Regresyon,3.3223,5.3005,0.9612,0.3569,-0.7557
+A,Random Forest,3.1974,5.0963,0.9642,57.7338,-4.4857
+B,Random Forest,3.1758,5.0894,0.9643,73.7828,-5.1298
+A,Gradient Boosting,3.2575,5.061,0.9647,14.2674,-2.6915
+B,Gradient Boosting,3.1722,5.0583,0.9647,14.0148,-5.2386

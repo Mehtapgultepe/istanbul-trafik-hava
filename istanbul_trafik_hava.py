@@ -116,17 +116,17 @@ for ax, c, r in zip(axs, ["AVERAGE_SPEED", "MAXIMUM_SPEED", "NUMBER_OF_VEHICLES"
 kaydet("02_kutu_grafikleri")
 
 q1, q3 = trafik.AVERAGE_SPEED.quantile([.25, .75])
-print(f"\nOrtalama hız IQR sınırları: [{q1 - 1.5*(q3-q1):.0f}, {q3 + 1.5*(q3-q1):.0f}] km/s")
+print(f"\nOrtalama hız IQR sınırları: [{q1 - 1.5*(q3-q1):.0f}, {q3 + 1.5*(q3-q1):.0f}] km/sa")
 for esik in [150, 200]:
-    print(f"Ortalama hızı > {esik} km/s olan kayıt:", (trafik.AVERAGE_SPEED > esik).sum())
-print("Azami hızı > 200 km/s olan kayıt:", (trafik.MAXIMUM_SPEED > 200).sum())
+    print(f"Ortalama hızı > {esik} km/sa olan kayıt:", (trafik.AVERAGE_SPEED > esik).sum())
+print("Azami hızı > 200 km/sa olan kayıt:", (trafik.MAXIMUM_SPEED > 200).sum())
 print("Araç sayısı < 5 olan kayıt:", (trafik.NUMBER_OF_VEHICLES < 5).sum(),
       f"({(trafik.NUMBER_OF_VEHICLES < 5).mean():.1%})")
 
 # %% [markdown]
 # Temizleme kuralları ve gerekçeleri:
-# * **Ortalama hız > 140 km/s:** Türkiye'de otoyollardaki en yüksek yasal sınır 140 km/s'dir; saatlik *ortalamanın* bunu aşması ölçüm hatasına işaret eder.
-# * **Azami hız > 200 km/s:** Fiziksel olarak olası olmayan, GPS sıçraması kaynaklı değerler.
+# * **Ortalama hız > 140 km/sa:** Türkiye'de otoyollardaki en yüksek yasal sınır 140 km/sa'dir; saatlik *ortalamanın* bunu aşması ölçüm hatasına işaret eder.
+# * **Azami hız > 200 km/sa:** Fiziksel olarak olası olmayan, GPS sıçraması kaynaklı değerler.
 # * **Araç sayısı < 5:** Birkaç araçtan hesaplanan ortalama hız güvenilir değildir (tek bir aracın hızı tüm hücreyi temsil eder).
 # * **Kapsamı düşük bölgeler:** Saatlerin %90'ından azında görülen hücreler (çoğunlukla şehir dışı/az kullanılan yollar) çıkarılmıştır.
 
@@ -171,11 +171,11 @@ print(veri.shape)
 # %%
 fig, axs = plt.subplots(1, 2, figsize=(12, 3.6))
 axs[0].hist(veri.AVERAGE_SPEED, bins=70, color=RENK[0])
-axs[0].set_title("Ortalama hız dağılımı"); axs[0].set_xlabel("km/s"); axs[0].set_ylabel("Kayıt")
+axs[0].set_title("Ortalama hız dağılımı"); axs[0].set_xlabel("km/sa"); axs[0].set_ylabel("Kayıt")
 profil = veri.groupby(["hafta_sonu", "saat"]).AVERAGE_SPEED.mean().unstack(0)
 axs[1].plot(profil.index, profil[0], color=RENK[0], lw=2, label="Hafta içi")
 axs[1].plot(profil.index, profil[1], color=RENK[1], lw=2, label="Hafta sonu")
-axs[1].set_title("Saatlik ortalama hız profili"); axs[1].set_xlabel("Saat"); axs[1].set_ylabel("km/s")
+axs[1].set_title("Saatlik ortalama hız profili"); axs[1].set_xlabel("Saat"); axs[1].set_ylabel("km/sa")
 axs[1].set_xticks(range(0, 24, 3)); axs[1].legend()
 kaydet("03_dagilim_profil")
 print(profil.round(1).T.to_string())
@@ -186,7 +186,7 @@ fig, ax = plt.subplots(figsize=(11, 3.3))
 im = ax.imshow(isi, aspect="auto", cmap="RdYlGn")
 ax.set_yticks(range(7), ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"])
 ax.set_xticks(range(0, 24, 2)); ax.set_xlabel("Saat"); ax.grid(False)
-ax.set_title("Gün × saat ortalama hız (km/s) — kırmızı: yavaş, yeşil: hızlı")
+ax.set_title("Gün × saat ortalama hız (km/sa) — kırmızı: yavaş, yeşil: hızlı")
 plt.colorbar(im, ax=ax, fraction=.02)
 kaydet("04_gun_saat_isi_haritasi")
 
@@ -195,7 +195,7 @@ bolge = veri.groupby("GEOHASH").agg(enlem=("LATITUDE", "first"), boylam=("LONGIT
                                     hiz=("AVERAGE_SPEED", "mean"), arac=("NUMBER_OF_VEHICLES", "mean"))
 fig, ax = plt.subplots(figsize=(10, 5))
 sc = ax.scatter(bolge.boylam, bolge.enlem, c=bolge.hiz, s=9, cmap="RdYlGn", marker="s")
-plt.colorbar(sc, ax=ax, label="Ortalama hız (km/s)")
+plt.colorbar(sc, ax=ax, label="Ortalama hız (km/sa)")
 ax.set_title("Bölgelere göre ortalama hız"); ax.set_xlabel("Boylam"); ax.set_ylabel("Enlem"); ax.set_aspect(1.3)
 kaydet("05_bolge_haritasi")
 
@@ -220,7 +220,7 @@ sehir["sapma"] = sehir.hiz - sehir.ref
 fig, axs = plt.subplots(2, 1, figsize=(12, 5.5), sharex=True)
 seri = sehir.set_index("DATE_TIME").hiz.reindex(tum_saatler)   # eksik saatler NaN kalır, çizgi birleşmez
 axs[0].plot(seri.index, seri.values, color=RENK[0], lw=.7)
-axs[0].set_ylabel("Şehir ort. hız (km/s)"); axs[0].set_title("Şehir geneli saatlik ortalama hız ve yağış")
+axs[0].set_ylabel("Şehir ort. hız (km/sa)"); axs[0].set_title("Şehir geneli saatlik ortalama hız ve yağış")
 axs[1].bar(hava.DATE_TIME, hava.yagis, width=.04, color=RENK[0], label="Yağış (mm)")
 axs[1].set_ylabel("mm"); axs[1].legend(loc="upper left")
 for t0, t1 in [("2024-12-17", "2024-12-31")]:
@@ -234,13 +234,20 @@ tablo = grup.groupby("durum").agg(saat_sayisi=("sapma", "size"), ort_sapma_kms=(
                                   medyan_sapma=("sapma", "median")).round(2)
 print(tablo.to_string())
 
+from scipy.stats import mannwhitneyu
+kuru_s, yagis_s = grup.loc[grup.durum == "Kuru", "sapma"], grup.loc[grup.durum == "Yağışlı", "sapma"]
+u, p_deger = mannwhitneyu(yagis_s, kuru_s, alternative="less")
+etki = 1 - 2 * u / (len(yagis_s) * len(kuru_s))     # rank-biserial korelasyon (etki büyüklüğü)
+print(f"\nMann-Whitney U (H1: yağışlı saatlerde sapma daha düşük): U = {u:.0f}, p = {p_deger:.2e}, "
+      f"rank-biserial r = {etki:.2f}")
+
 # %%
 fig, ax = plt.subplots(figsize=(6.5, 3.6))
 sira = [d for d in ["Kuru", "Yağışlı", "Karlı"] if d in grup.durum.unique()]
 ax.boxplot([grup.loc[grup.durum == d, "sapma"] for d in sira], tick_labels=sira, widths=.5,
            medianprops=dict(color="black"), flierprops=dict(markersize=2))
 ax.axhline(0, color="grey", lw=.8, ls="--")
-ax.set_ylabel("Beklenen hızdan sapma (km/s)")
+ax.set_ylabel("Beklenen hızdan sapma (km/sa)")
 ax.set_title("Hava durumuna göre şehir geneli hız sapması")
 kaydet("07_hava_sapma")
 
@@ -339,7 +346,7 @@ for s in SENARYO:
     egit("Lineer Regresyon", lr_kur(s), s)
 lr_a = modeller[("A", "Lineer Regresyon")]
 katsayi = pd.Series(lr_a.named_steps["model"].coef_, index=lr_a.named_steps["on"].get_feature_names_out())
-print("\nSenaryo A standartlaştırılmış katsayılar (1 std artışın km/s etkisi):")
+print("\nSenaryo A standartlaştırılmış katsayılar (1 std artışın km/sa etkisi):")
 print(katsayi.sort_values().round(3).to_string())
 
 # %% [markdown]
@@ -403,7 +410,7 @@ for ax, metr in zip(axs, ["MAE", "RMSE"]):
         ax.bar_label(bars, fmt="%.2f", fontsize=8, padding=2)
     ax.axhline(karsilastirma.loc[("-", "Referans (tarihsel ort.)"), metr], color="black", ls="--", lw=1, label="Referans")
     ax.set_xticks(x, ["Lineer\nRegresyon", "Random\nForest", "Gradient\nBoosting"])
-    ax.set_title(metr + " (km/s, düşük iyi)"); ax.set_ylim(0, karsilastirma[metr].max() * 1.15)
+    ax.set_title(metr + " (km/sa, düşük iyi)"); ax.set_ylim(0, karsilastirma[metr].max() * 1.15)
 axs[0].legend(fontsize=8)
 kaydet("09_model_karsilastirma")
 
@@ -413,8 +420,8 @@ ornek = np.random.default_rng(1).choice(len(y_te), 15_000, replace=False)
 for ax, ad, r in zip(axs, MODEL_ADLARI, RENK[:3]):
     ax.scatter(y_te.values[ornek], tahminler[("A", ad)][ornek], s=2, alpha=.15, color=r)
     ax.plot([0, 140], [0, 140], color="black", lw=.8)
-    ax.set_title(f"{ad} (Senaryo A)\nR² = {sonuclar[('A', ad)]['R2']:.3f}"); ax.set_xlabel("Gerçek hız (km/s)")
-axs[0].set_ylabel("Tahmin (km/s)")
+    ax.set_title(f"{ad} (Senaryo A)\nR² = {sonuclar[('A', ad)]['R2']:.3f}"); ax.set_xlabel("Gerçek hız (km/sa)")
+axs[0].set_ylabel("Tahmin (km/sa)")
 kaydet("10_gercek_tahmin")
 
 # %%
@@ -427,7 +434,7 @@ saatlik_hata = test_k.groupby("saat")[hata_sut].mean()
 fig, ax = plt.subplots(figsize=(9.5, 3.5))
 for c, ad, r in zip(hata_sut, hata_ad, [RENK[5], RENK[0], RENK[2], RENK[1], RENK[3]]):
     ax.plot(saatlik_hata.index, saatlik_hata[c], marker="o", ms=3, label=ad, color=r, ls="--" if c == "h_ref" else "-")
-ax.set_xlabel("Saat"); ax.set_ylabel("MAE (km/s)"); ax.set_xticks(range(0, 24, 2)); ax.legend(fontsize=8, ncol=5)
+ax.set_xlabel("Saat"); ax.set_ylabel("MAE (km/sa)"); ax.set_xticks(range(0, 24, 2)); ax.legend(fontsize=8, ncol=5)
 ax.set_title("Saatlere göre ortalama mutlak hata (test günleri)")
 kaydet("11_saatlik_hata")
 
@@ -436,11 +443,41 @@ durum_hata = test_k.assign(durum=np.select([test_k.kar > 0, test_k.yagisli == 1]
 durum_hata.columns = hata_ad
 durum_hata["saat sayısı"] = test_k.assign(durum=np.select([test_k.kar > 0, test_k.yagisli == 1], ["Karlı", "Yağışlı"], "Kuru")
                                           ).groupby("durum").DATE_TIME.nunique()
-print("Hava durumuna göre MAE (km/s):\n", durum_hata.to_string())
+print("Hava durumuna göre MAE (km/sa):\n", durum_hata.to_string())
 durum_hata.to_csv("sonuclar/hava_durumuna_gore_hata.csv")
 
 # %% [markdown]
-# ### 7.1 Değişken önemleri ve hava durumunun katkısı
+# ### 7.1 Farklar istatistiksel olarak anlamlı mı? (gün bazlı bootstrap)
+# Test kümesi 11 günden oluştuğu için hatalar gün içinde birbirine bağımlıdır. Bu nedenle güven aralıkları, **günler yerine
+# konularak yeniden örnekleme** (blok bootstrap, 5.000 tekrar) ile hesaplanmıştır. Bir farkın %95 güven aralığı sıfırı içeriyorsa,
+# iki model arasındaki fark istatistiksel olarak anlamlı kabul edilmez.
+
+# %%
+hk = pd.DataFrame({"tarih": test.tarih.values,
+                   "Referans": np.abs(y_te.values - tahminler["Referans"]),
+                   **{f"{ad} ({s})": np.abs(y_te.values - tahminler[(s, ad)]) for s in SENARYO for ad in MODEL_ADLARI}})
+gun_top = hk.groupby("tarih").sum(); gun_n = hk.groupby("tarih").size()
+rngb = np.random.default_rng(RASTGELE_TOHUM)
+idx = rngb.integers(0, len(gun_n), size=(5000, len(gun_n)))
+def boot_mae(sutun):
+    return gun_top[sutun].values[idx].sum(1) / gun_n.values[idx].sum(1)
+ci = pd.DataFrame({c: np.percentile(boot_mae(c), [2.5, 97.5]) for c in gun_top.columns}, index=["%2,5", "%97,5"]).T
+ci.insert(0, "MAE", hk.drop(columns="tarih").mean())
+print("MAE ve %95 güven aralıkları (km/sa):\n", ci.round(3).to_string())
+karsilastirmalar = [("Gradient Boosting (B)", "Random Forest (B)"), ("Gradient Boosting (B)", "Referans"),
+                    ("Random Forest (A)", "Lineer Regresyon (A)"), ("Gradient Boosting (A)", "Random Forest (A)")]
+fark = []
+for a, b in karsilastirmalar:
+    d = boot_mae(a) - boot_mae(b)
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    fark.append({"Karşılaştırma": f"{a} − {b}", "MAE farkı": hk[a].mean() - hk[b].mean(), "%2,5": lo, "%97,5": hi,
+                 "Anlamlı mı?": "Evet" if (lo > 0 or hi < 0) else "Hayır"})
+fark = pd.DataFrame(fark)
+print("\nModel farkları (negatif = ilk model daha iyi):\n", fark.round(3).to_string(index=False))
+ci.round(4).to_csv("sonuclar/mae_guven_araliklari.csv"); fark.round(4).to_csv("sonuclar/model_farklari_bootstrap.csv", index=False)
+
+# %% [markdown]
+# ### 7.2 Değişken önemleri ve hava durumunun katkısı
 # Permütasyon önemi: bir değişkenin değerleri karıştırıldığında test hatasının ne kadar arttığı. Modelden bağımsız, güvenilir bir ölçüdür.
 
 # %%
@@ -451,7 +488,7 @@ for ad in ["Random Forest", "Gradient Boosting"]:
                                random_state=RASTGELE_TOHUM, scoring="neg_mean_absolute_error", n_jobs=1)
     onem[ad] = pd.Series(r.importances_mean, index=SENARYO["A"])
 onem = pd.DataFrame(onem).sort_values("Gradient Boosting")
-print("Senaryo A permütasyon önemi (MAE artışı, km/s):\n", onem.round(3).to_string())
+print("Senaryo A permütasyon önemi (MAE artışı, km/sa):\n", onem.round(3).to_string())
 onem.round(4).to_csv("sonuclar/permutasyon_onemi.csv")
 
 # bolge_ort diğerlerinden ~10 kat büyük olduğu için grafikte ayrı not olarak gösterilir
@@ -460,9 +497,9 @@ fig, ax = plt.subplots(figsize=(8, 4.6))
 yy = np.arange(len(cizim))
 ax.barh(yy - .2, cizim["Random Forest"], height=.4, color=RENK[2], label="Random Forest")
 ax.barh(yy + .2, cizim["Gradient Boosting"], height=.4, color=RENK[1], label="Gradient Boosting")
-ax.set_yticks(yy, cizim.index); ax.set_xlabel("MAE artışı (km/s)"); ax.legend(loc="lower right")
+ax.set_yticks(yy, cizim.index); ax.set_xlabel("MAE artışı (km/sa)"); ax.legend(loc="lower right")
 ax.set_title(f"Permütasyon önemi (Senaryo A)\nbolge_ort ölçek dışı: RF {onem.loc['bolge_ort', 'Random Forest']:.1f}, "
-             f"GB {onem.loc['bolge_ort', 'Gradient Boosting']:.1f} km/s")
+             f"GB {onem.loc['bolge_ort', 'Gradient Boosting']:.1f} km/sa")
 kaydet("12_degisken_onemi")
 
 # %%
@@ -476,7 +513,14 @@ for s in SENARYO:
     abl.append({"Senaryo": s, "MAE hava dahil": mean_absolute_error(y_te, p_h), "MAE hava hariç": mean_absolute_error(y_te, p),
                 "Yağışlı saat MAE hava dahil": mean_absolute_error(y_te[yagisli_maske], p_h[yagisli_maske]),
                 "Yağışlı saat MAE hava hariç": mean_absolute_error(y_te[yagisli_maske], p[yagisli_maske])})
+    if s == "B":
+        p_havasiz_B = p
 ablasyon = pd.DataFrame(abl).set_index("Senaryo")
+# Hava katkısının anlamlılığı (Senaryo B, gün bazlı bootstrap)
+e_h = np.abs(y_te.values - tahminler[("B", "Gradient Boosting")]); e_y = np.abs(y_te.values - p_havasiz_B)
+dd = pd.DataFrame({"t": test.tarih.values, "d": e_h - e_y}).groupby("t").d.agg(["sum", "size"])
+bd = dd["sum"].values[idx].sum(1) / dd["size"].values[idx].sum(1)
+print("Hava değişkenlerinin MAE'ye etkisi (B): %.3f km/sa, %%95 GA [%.3f, %.3f]" % (e_h.mean() - e_y.mean(), *np.percentile(bd, [2.5, 97.5])))
 print("Yağışlı/karlı test saati sayısı:", test.loc[yagisli_maske, "DATE_TIME"].nunique())
 print(ablasyon.round(3).T.to_string())
 ablasyon.round(4).to_csv("sonuclar/hava_ablasyon.csv")
@@ -499,7 +543,7 @@ cikti = pd.DataFrame(cikti, index=pd.Index(miktarlar, name="yağış (mm)"))
 fig, ax = plt.subplots(figsize=(6, 3.3))
 for c, r in zip(cikti, [RENK[0], RENK[1]]):
     ax.plot(cikti.index, cikti[c], marker="o", color=r, label=c)
-ax.set_xlabel("Saatlik yağış (mm)"); ax.set_ylabel("Ortalama tahmin (km/s)"); ax.legend(fontsize=8)
+ax.set_xlabel("Saatlik yağış (mm)"); ax.set_ylabel("Ortalama tahmin (km/sa)"); ax.legend(fontsize=8)
 ax.set_title("Yağış senaryosu: hafta içi 08.00 ve 18.00")
 kaydet("13_yagis_senaryosu")
 print(cikti.round(2).to_string())
