@@ -1,5 +1,5 @@
 # %% [markdown]
-# # İstanbul'da Hava Koşulları ve Zamanın Trafik Hızına Etkisi
+# # İstanbul'da Hava Koşulları, Zaman ve Trafik Hızı Arasındaki İlişki
 # **Veri Madenciliği Dönem Projesi**
 #
 # Bu notebook, İBB Açık Veri Portalı'ndaki *Saatlik Trafik Yoğunluk Veri Seti* (Aralık 2024 – Ocak 2025) ile

@@ -1,4 +1,4 @@
-# İstanbul'da Hava Koşulları ve Zamanın Trafik Hızına Etkisi
+# İstanbul'da Hava Koşulları, Zaman ve Trafik Hızı Arasındaki İlişki
 
 Veri Madenciliği dönem projesi — Mehtap Gültepe
 
